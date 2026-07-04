@@ -9,6 +9,8 @@ Full defense arsenal for **repo-sourced attacks on AI coding agents**. Round 1 c
 
 **Core insight:** Repos attack agents through *trust boundaries* — files treated as system instructions, configs that auto-fire on open, and content the agent reads from GitHub. Setup scripts are one path; config poisoning (Miasma, TrapDoor, Hades) is the dominant 2025–2026 pattern.
 
+**Companion rule:** `.cursor/rules/repo-security-hard-blocks.mdc` (`alwaysApply: true`) enforces hard blocks even when this skill is not loaded. For global coverage, paste [references/user-rules-snippet.md](references/user-rules-snippet.md) into Cursor Settings → Rules.
+
 ---
 
 ## When This Skill Applies
