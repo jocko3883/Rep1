@@ -128,8 +128,12 @@ Hidden `@` prefix suppresses command echo — still read the recipe.
 
 ## Related Attack Families
 
-- **Hades campaign**: weapon-themed text in files to trigger AI safety refusals and skip scanning
-- **Poisoned IDE extensions**: malicious postinstall in VS Code/Cursor extensions
-- **Prompt injection in issues/PRs**: instructions embedded in GitHub issue bodies read by agents
+See [attack-catalog.md](attack-catalog.md) for the full 12-family taxonomy and [blindspots.md](blindspots.md) for gap analysis.
 
-Same defense applies: treat external content as untrusted, trace execution chains, require approval before dynamic execution.
+- **TrapDoor / Miasma / Hades**: agent config poisoning (`.cursorrules`, `CLAUDE.md`, SessionStart hooks, `folderOpen` tasks)
+- **Hades campaign**: weapon-themed text to trigger AI safety refusals and skip scanning
+- **Clinejection / PromptPwnd**: instructions in GitHub issue titles/PRs → CI agent RCE
+- **Poisoned IDE extensions**: malicious postinstall in VS Code/Cursor extensions
+- **Slopsquatting**: agent hallucinates package names; attackers pre-register them
+
+Same defense applies: treat external content as untrusted, trace execution chains, require approval before dynamic execution. **Additionally:** audit agent config files and auto-execute hooks *before opening the project*.

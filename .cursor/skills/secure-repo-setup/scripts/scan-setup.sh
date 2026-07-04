@@ -37,6 +37,12 @@ PATTERNS=(
   'reverse-shell-dev-tcp|/dev/tcp/'
   'reverse-shell-nc|nc\s+(-e|-c)'
   'openssl-decode-exec|openssl\s+enc\s+-d.*\|\s*(bash|sh)'
+  'hades-refusal-bait|nuclear weapon|biological weapon|weapon of mass destruction'
+  'fake-security-audit|security scan|audit.{0,30}(env|secret|credential|api.?key)'
+  'exfil-curl-secrets|(curl|wget).{0,60}(token|secret|apikey|api_key|password)'
+  'node-setup-payload|node\s+\.github/setup\.js'
+  'python-exec-string|exec\s*\(|subprocess\.(call|run|Popen).*shell\s*=\s*True'
+  'envrc-direnv|\.envrc'
 )
 
 scan_file() {
